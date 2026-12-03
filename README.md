@@ -1,34 +1,19 @@
-# sevengate.store
+# Supela
 
-## 🌌 OMEGAHUB - THE OS OF THE AI ERA
+Page statique qui présente trois dépôts publics :
 
-**"CELUI QUI OUVRE LA PLACE DU N1 POUR LONGTEMPS"**
+- [omega-zero-4d](https://github.com/gadboisjean1000-arch/omega-zero-4d) — moteur de vérification décrit dans son README
+- [Supela-K3-Omega](https://github.com/gadboisjean1000-arch/Supela-K3-Omega) — monolithe formel compagnon
+- [supela-aims-audit](https://github.com/gadboisjean1000-arch/supela-aims-audit) — dossier d'audit candidat, brouillon, non ratifié
 
----
+Le texte de la page s'en tient aux README et aux fichiers `LICENSE` de ces dépôts. Il ne revendique aucune certification.
 
-## 🟣 OMEGA-TEMPO v2.0
+La publication visée est GitHub Pages, à l'adresse du dépôt, sans domaine personnalisé. Voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
 
-"Politesse, tempo, bonnification à 101%."
-
-## 📦 Deploy Options
+Aperçu local :
 
 ```bash
-# Netlify Drop
-# → app.netlify.com/drop
-# → Drag & drop this folder
-
-# GitHub Pages
-# → Push to GitHub repo
-# → Enable Pages in Settings
-
-# Vercel
-# → vercel --prod
+python3 -m http.server 8080
 ```
 
-## 🏛️ 8 Verticals
-
-University • Industry • Commerce • Finance • Healthcare • Legal • Education • Gaming
-
----
-
-*"ALL SYSTEMS GO"* 🟣
+Puis ouvrir `http://127.0.0.1:8080/`.
