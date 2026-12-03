@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /sevengate-store/
+Disallow: /sevengate-store/quarantine/
+
+Sitemap: https://gadboisjean1000-arch.github.io/sevengate-store/sitemap.xml
