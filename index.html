@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Supela — trois dépôts, aucune certification</title>
   <meta name="description" content="Supela présente trois dépôts publics : un moteur de vérification, son compagnon formel, et un dossier d'audit ISO/IEC 42001 à l'état de brouillon. Aucune certification n'est revendiquée.">
+  <link rel="canonical" href="https://gadboisjean1000-arch.github.io/sevengate-store/">
   <meta name="author" content="Jean-François Gadbois">
   <meta name="theme-color" content="#1c2421">
   <style>
@@ -17,7 +18,7 @@
       --card: #fffcf8;
       --forest: #1c2421;
       --pine: #1f4d3a;
-      --gold: #a6843d;
+      --gold: #c4a56a;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -29,9 +30,17 @@
       font-size: 1.05rem;
       line-height: 1.65;
     }
-    a { color: var(--pine); }
+    a { color: var(--pine); text-underline-offset: 0.15em; }
+    main a, footer a { text-decoration-thickness: 1px; }
     a:hover { color: var(--ink); }
-    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    :focus-visible {
+      outline: 3px solid #f3efe6;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px #1c2421;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
     .skip {
       position: absolute;
       left: 1rem;
@@ -164,6 +173,7 @@
           <li><a href="#depots">Dépôts</a></li>
           <li><a href="#limites">Limites</a></li>
           <li><a href="#auteur">Auteur</a></li>
+          <li><a href="#mentions">Mentions</a></li>
         </ul>
       </nav>
       <div class="hero">
@@ -232,10 +242,18 @@
         <p>Jean-François Gadbois, ORCID <a rel="me" href="https://orcid.org/0009-0001-5361-6795">0009-0001-5361-6795</a>. La ligne de copyright ajoute la mention Supela K Omega. Les dépôts sont publiés sur le compte <a rel="me" href="https://github.com/gadboisjean1000-arch">gadboisjean1000-arch</a>. Ce compte contient aussi d'autres dépôts, qui ne sont pas décrits ici.</p>
       </div>
     </section>
+    <section id="mentions">
+      <div class="wrap">
+        <h2>Mentions et confidentialité</h2>
+        <p>Cette page est un fichier statique. Elle ne dépose pas de témoin de connexion, elle n'a pas de formulaire, et elle ne mesure pas les visites. L'accès peut être journalisé par l'hébergeur, GitHub Pages, selon la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">politique de confidentialité de GitHub</a>.</p>
+        <p>Il n'y a pas d'image porteuse d'information sur cette page. Les liens ont un intitulé lisible. La page est en français (<code>lang="fr"</code>).</p>
+        <p>Les trois dépôts liés indiquent la licence Apache-2.0. Cette page n'est pas un contrat et elle ne propose pas de vente. Le nom affiché est celui écrit dans ces licences : Jean-François Gadbois.</p>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="wrap">
-      <p>Supela. Page statique. Publication prévue sur GitHub Pages, sans domaine personnalisé.</p>
+      <p>Supela. Page statique. Publication sur GitHub Pages, sans domaine personnalisé. <a href="#mentions">Mentions et confidentialité</a>.</p>
       <p>Adresse du dépôt&nbsp;: <a href="https://github.com/gadboisjean1000-arch/sevengate-store">github.com/gadboisjean1000-arch/sevengate-store</a>. Adresse Pages attendue&nbsp;: <a href="https://gadboisjean1000-arch.github.io/sevengate-store/">gadboisjean1000-arch.github.io/sevengate-store/</a>. Le chemin garde le nom actuel du dépôt.</p>
     </div>
   </footer>

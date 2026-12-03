@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import socketserver
 import threading
 import urllib.request
@@ -46,6 +47,8 @@ class _Collector(HTMLParser):
         self._skip = 0
         self._in_title = False
         self.hrefs: list[str] = []
+        self.imgs: list[dict[str, str | None]] = []
+        self.metas: list[dict[str, str | None]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -57,6 +60,10 @@ class _Collector(HTMLParser):
             self._in_title = True
         if tag == "a" and values.get("href"):
             self.hrefs.append(values["href"] or "")
+        if tag == "img":
+            self.imgs.append(values)
+        if tag == "meta":
+            self.metas.append(values)
 
     def handle_endtag(self, tag: str) -> None:
         if tag in {"style", "script"} and self._skip:
@@ -81,7 +88,17 @@ def test_document_is_french_and_named_supela() -> None:
     parsed = _parsed()
     assert parsed.langs == ["fr"]
     assert "Supela" in "".join(parsed.title)
+    assert any(
+        item.get("name") == "description" and (item.get("content") or "").strip()
+        for item in parsed.metas
+    )
     assert "<script" not in PAGE
+    for token in (" onclick=", " onerror=", " onload=", " javascript:"):
+        assert token not in PAGE
+    for href in parsed.hrefs:
+        assert not href.casefold().startswith("javascript:")
+    for image in parsed.imgs:
+        assert image.get("alt") is not None
 
 
 def test_three_project_links_are_present() -> None:
@@ -91,14 +108,17 @@ def test_three_project_links_are_present() -> None:
 
 
 def test_aims_disclaimer_is_visible() -> None:
-    assert "Ce n'est pas une certification." in INDEX
-    assert "Ce n'est pas une déclaration de conformité." in INDEX
-    assert "aligné sur le texte de l'ISO/IEC 42001:2023" in INDEX
-    assert "Brouillon, non ratifié" in INDEX
+    visible = " ".join(_parsed().text)
+    assert "Ce n'est pas une certification." in visible
+    assert "Ce n'est pas une déclaration de conformité." in visible
+    assert "aligné sur le texte de l'ISO/IEC 42001:2023" in visible
+    assert "Brouillon, non ratifié" in visible
+    assert "Mentions et confidentialité" in visible
 
 
 def test_page_does_not_overclaim() -> None:
-    visible = " ".join(_parsed().text).casefold()
+    parsed = _parsed()
+    visible = " ".join(parsed.text + parsed.title).casefold()
     for phrase in FORBIDDEN:
         assert phrase not in visible, phrase
     assert "sevengate" not in visible.replace("sevengate-store", "")
@@ -127,6 +147,40 @@ def test_removed_deploy_files_stay_absent() -> None:
         assert not (ROOT / name).exists(), name
     assert (ROOT / ".nojekyll").is_file()
     assert (ROOT / "index.html").is_file()
+    assert (ROOT / "404.html").is_file()
+    assert (ROOT / "robots.txt").is_file()
+    assert (ROOT / "sitemap.xml").is_file()
+    assert not (ROOT / "www").exists()
+
+
+QUARANTINE_SHA256 = {
+    "CLOUDFLARE": "a9b302fad8bf4cbae0a6800755b7bda5ce4ef5d7cf080730e99e3ccd58a4770e",
+    "CNAME": "2d95142e64af3422e593524b17a06328d2d359e04800dd5fb9b0df109f2a66ee",
+    "DEPLOYMENT_GUIDE.md": "bd05ad8c23eb0f2d44aa1db02a6d805a6baf7ed48deb732219413727d1133039",
+    "DNS_SETUP.md": "401954e13c657500a49f5d1d56a689beb44766abd95b4fece64d62fb7f73938b",
+    "Procfile": "8de568e6a60edc53c1fa6fffd2dad2fd425620d9bfa86bca5c178b3cc27ac117",
+    "START.bat": "0ba47dac2b7b71019293eb068d29c00c57cb994b065d228824f99ac10deb3640",
+    "TUNNEL.bat": "5a2ab06c6f337c93375b9355ed759bee1c92616a6f391dc32348b3a612cc314d",
+    "api/finance.py": "e6a59dff88ae9c4b6c2ff23e2a7d689bc5401f964f3e3250c4bc8ed24d4340ef",
+    "api/status.json": "b96eef7118d5ad62bcf1114f3b5712a9bd72fc0531e1b83d79646fe9dfc73461",
+    "api_cloud.py": "58866402fd27473f4034e642b9cc39d8e8d3d9fde32661c40f02f2b43b3cacae",
+    "api_server_simple.py": "3ab1a1842932d4c1c1fa5d140407bb255998c997408116cee1125226e34e381f",
+    "railway.json": "58ab2da4e74c83edd39a66ce915d92ed53368b118eb2a59f2208ecef9d29eb5b",
+    "requirements.txt": "225a169b94eab0ad401d8facc4d3108c77c68212436ff581fe958285a767ba13",
+    "requirements_cloud.txt": "be3345c0562804d5cdeb8b75384cb32154c32e88bbb6c8e0a620a181c0be298a",
+    "vercel.json": "1a129dda7edcd8a4427e3416f0c36ff033ad6aa7651d2d98839b3bad67a25399",
+}
+
+
+def test_quarantine_keeps_exact_historical_bytes() -> None:
+    folder = ROOT / "quarantine"
+    for name, digest in QUARANTINE_SHA256.items():
+        payload = (folder / name).read_bytes()
+        assert hashlib.sha256(payload).hexdigest() == digest
+    readme = (folder / "README.md").read_text(encoding="utf-8").casefold()
+    assert "obsolète" in readme
+    assert "pages" in readme
+    assert "www/" in readme
 
 
 def test_deployment_doc_explains_cname_removal() -> None:

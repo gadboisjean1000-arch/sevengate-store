@@ -27,13 +27,14 @@ Le fichier `CNAME` est donc retiré. Il ne faut pas le remettre tant qu'un domai
 
 Si, après fusion de la branche, l'adresse `github.io` redirige encore vers l'ancien domaine, le champ Custom domain est resté enregistré dans Settings → Pages : le vider, enregistrer, et laisser le build Pages se refaire.
 
-## Ce qui a été retiré d'autre
+## Ce qui a été retiré de la racine
 
-Ces fichiers ne décrivaient pas les dépôts Supela, ou ne peuvent pas tourner sur GitHub Pages :
+Ces fichiers ne décrivaient pas les dépôts Supela, ou ne peuvent pas tourner sur GitHub Pages. Leurs octets d'origine sont conservés dans `quarantine/`, avec le statut de chacun dans `quarantine/README.md`. Ils ne sont pas relancés.
 
 - l'API Flask de démonstration (`api_cloud.py`, `api_server_simple.py`, `api/`) et ses dépendances
 - `vercel.json`, `railway.json`, `Procfile`
 - les guides qui citaient un dossier `www/`, Docker, ou un DNS Squarespace à suivre
 - `START.bat` et `TUNNEL.bat`
+- la copie de `CNAME`, uniquement sous `quarantine/CNAME`
 
-Vercel et Railway ne sont pas utilisés. Il n'y a pas de serveur à configurer, ni de secret à poser.
+Vercel et Railway ne sont pas utilisés. Il n'y a pas de serveur à configurer, ni de secret à poser. Le fichier `CNAME` ne doit pas revenir à la racine : Pages le lirait comme domaine personnalisé.
