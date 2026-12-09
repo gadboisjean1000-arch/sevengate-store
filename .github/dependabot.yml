@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+
+  # requirements-dev.txt à la racine. quarantine/ est exclu : ces fichiers
+  # sont figés par le manifeste SHA-256 des tests, et ils ne sont pas installés.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    exclude-paths:
+      - quarantine/**
