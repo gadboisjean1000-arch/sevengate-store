@@ -15,7 +15,7 @@ Le chemin contient `sevengate-store` parce que c'est le nom du dépôt GitHub. L
 3. Custom domain : laisser le champ vide. Ne pas enregistrer `sevengate.store`.
 4. Après la publication, ouvrir l'adresse `github.io` ci-dessus. Elle doit afficher la page Supela, sans redirection vers un autre domaine.
 
-Le fichier `.nojekyll` à la racine demande à Pages de ne pas passer le site par Jekyll.
+Le fichier `.nojekyll` a été retiré de la racine et conservé, octet pour octet, dans `quarantine/.nojekyll`. Il ne doit pas revenir à la racine. Sans lui, GitHub Pages construit le site avec Jekyll. `_config.yml` exclut `quarantine` : ces copies ne doivent pas être servies. Le job `site` construit cette sortie et vérifie qu'aucun chemin `quarantine` n'y figure, et que `index.html`, `404.html`, `robots.txt` et `sitemap.xml` restent identiques à la source.
 
 ## Pourquoi le fichier CNAME a été retiré
 

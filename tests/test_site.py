@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import socketserver
+import subprocess
 import threading
 import urllib.request
 from html.parser import HTMLParser
@@ -145,7 +146,11 @@ def test_removed_deploy_files_stay_absent() -> None:
     )
     for name in absent:
         assert not (ROOT / name).exists(), name
-    assert (ROOT / ".nojekyll").is_file()
+    assert not (ROOT / ".nojekyll").exists()
+    assert (ROOT / "quarantine" / ".nojekyll").is_file()
+    config = (ROOT / "_config.yml").read_text(encoding="utf-8")
+    assert "exclude:" in config
+    assert "quarantine" in config
     assert (ROOT / "index.html").is_file()
     assert (ROOT / "404.html").is_file()
     assert (ROOT / "robots.txt").is_file()
@@ -169,6 +174,7 @@ QUARANTINE_SHA256 = {
     "requirements.txt": "225a169b94eab0ad401d8facc4d3108c77c68212436ff581fe958285a767ba13",
     "requirements_cloud.txt": "be3345c0562804d5cdeb8b75384cb32154c32e88bbb6c8e0a620a181c0be298a",
     "vercel.json": "1a129dda7edcd8a4427e3416f0c36ff033ad6aa7651d2d98839b3bad67a25399",
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
 }
 
 
@@ -194,6 +200,49 @@ def test_deployment_doc_explains_cname_removal() -> None:
     for removed in ("vercel.json", "railway.json", "procfile"):
         assert removed in doc
     assert "docker-compose" not in doc
+
+
+def test_pages_output_excludes_quarantine() -> None:
+    site = ROOT / "_site"
+    if not site.is_dir():
+        subprocess.run(
+            [
+                "jekyll",
+                "build",
+                "--source",
+                str(ROOT),
+                "--destination",
+                str(site),
+                "--quiet",
+            ],
+            check=True,
+            cwd=ROOT,
+        )
+    assert site.is_dir()
+    for path in site.rglob("*"):
+        assert "quarantine" not in path.relative_to(site).parts
+    for name in ("index.html", "404.html", "robots.txt", "sitemap.xml"):
+        assert (site / name).read_bytes() == (ROOT / name).read_bytes()
+
+
+def test_security_policy_states_duties_without_certification() -> None:
+    policy = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
+    assert "ne doit pas" in policy
+    assert "Aucune certification." in policy
+    assert "en convergence vers" in policy
+    assert "ne doit pas être présenté comme certifié" in policy
+    assert "security/advisories/new" in policy
+    assert "quarantine/" in policy
+    assert "conforme à" not in policy.casefold()
+
+
+def test_license_reserves_all_rights_and_grants_none() -> None:
+    text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    assert "Copyright (c) 2026 Jean Gadbois. Tous droits réservés." in text
+    assert "All rights reserved." in text
+    assert "Aucune licence n'est concédée." in text
+    assert "No license is granted." in text
+    assert "Permission is hereby granted" not in text
 
 
 def test_static_server_returns_the_page() -> None:

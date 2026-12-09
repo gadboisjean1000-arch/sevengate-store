@@ -1,6 +1,6 @@
 # Quarantaine
 
-Copies exactes des fichiers retirés de la racine par la pull request #1, reprises du commit `2bf4cb2`. Elles ne sont pas le site publié. GitHub Pages sert `index.html` à la racine. Le fichier `.nojekyll` reste à la racine. Aucun de ces fichiers n'est une commande de déploiement active.
+Copies exactes des fichiers retirés de la racine par la pull request #1, reprises du commit `2bf4cb2`. Le fichier `.nojekyll`, vide, a été déplacé ici ensuite pour que Pages construise avec Jekyll. Elles ne sont pas le site publié. GitHub Pages sert `index.html` à la racine. `.nojekyll` ne doit pas revenir à la racine. Aucun de ces fichiers n'est une commande de déploiement active.
 
 `robots.txt` demande aux robots de ne pas indexer `/quarantine/`. Les fichiers restent lisibles dans le dépôt.
 
@@ -23,3 +23,4 @@ Le dossier `www/` cité par l'ancien guide n'a jamais été commité. Il n'y a d
 | `api/status.json` | Obsolète. Non servi comme statut du site. | Instantané JSON de l'ancienne vitrine. |
 | `START.bat` | Obsolète. Non utilisé. | Il lançait `www\api\api_server_simple.py`, chemin qui n'a jamais existé. |
 | `TUNNEL.bat` | Obsolète. Non utilisé. | Tunnel SSH vers une adresse fixe. Ce n'est pas un déploiement Pages. |
+| `.nojekyll` | Retiré de la racine. Conservé ici. | Il empêchait Jekyll. Sans Jekyll, Pages publiait aussi `quarantine/`. |

@@ -10,7 +10,7 @@ Le texte de la page s'en tient aux README et aux fichiers `LICENSE` de ces dép�
 
 La publication visée est GitHub Pages, à l'adresse du dépôt, sans domaine personnalisé. Voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
 
-Les anciens fichiers de démonstration et de déploiement sont conservés tels quels dans [quarantine/](quarantine/README.md). Ils ne sont pas le site publié. Le `CNAME` n'est pas à la racine.
+Les anciens fichiers de démonstration et de déploiement sont conservés tels quels dans [quarantine/](quarantine/README.md). Ils ne sont pas le site publié : Jekyll les exclut de la sortie Pages. Le `CNAME` n'est pas à la racine.
 
 Aperçu local :
 
