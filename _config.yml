@@ -1,0 +1,17 @@
+# Publication GitHub Pages. Sans .nojekyll à la racine, Pages construit avec Jekyll.
+# quarantine/ ne doit pas être copié dans le site.
+# Déclarer exclude remplace la liste par défaut : les entrées habituelles sont reprises
+# pour ne pas publier davantage que le comportement Jekyll ordinaire.
+exclude:
+  - quarantine
+  - _site
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/

@@ -1,0 +1,45 @@
+name: Backup
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Copie hebdomadaire. Le contrôle de restauration tourne aussi sur les pull requests.
+    - cron: "17 8 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirror clone
+        run: git clone --mirror "https://github.com/${{ github.repository }}.git" mirror.git
+
+      - name: Create bundle and checksum
+        run: |
+          git -C mirror.git bundle create "${GITHUB_WORKSPACE}/repo.bundle" --all
+          sha256sum repo.bundle > repo.bundle.sha256
+
+      - name: Restore test
+        run: |
+          git -C mirror.git bundle verify "${GITHUB_WORKSPACE}/repo.bundle"
+          sha256sum -c repo.bundle.sha256
+          rm -rf restore
+          git clone repo.bundle restore
+          origin_head="$(git -C mirror.git rev-parse HEAD)"
+          restore_head="$(git -C restore rev-parse HEAD)"
+          echo "mirror HEAD ${origin_head}"
+          echo "restore HEAD ${restore_head}"
+          test "$origin_head" = "$restore_head"
+
+      - name: Upload bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repo-bundle
+          path: |
+            repo.bundle
+            repo.bundle.sha256
+          retention-days: 90
+          if-no-files-found: error
